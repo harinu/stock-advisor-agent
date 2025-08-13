@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Stock Advisor Agent</title>
+</head>
+<body>
+    <h1>Register</h1>
+    <form method="POST" action="/register">
+        <label for="user_id">User ID:</label>
+        <input type="text" id="user_id" name="user_id" required />
+        <br/>
+        <label for="investment_goal">Investment Goal:</label>
+        <select id="investment_goal" name="investment_goal">
+            <option value="">-- Select an option (optional) --</option>
+            <option value="grow_wealth">Grow wealth over time</option>
+            <option value="passive_income">Earn passive income</option>
+            <option value="retirement">Save for retirement</option>
+            <option value="short_term">Short term goal (car, home)</option>
+        </select>
+        <br/>
+        <label for="investment_duration">Investment Duration:</label>
+        <select id="investment_duration" name="investment_duration">
+            <option value="">-- Select an option (optional) --</option>
+            <option value="1_month">1 month</option>
+            <option value="less_than_1_year">Less than a year</option>
+            <option value="less_than_3_years">Less than 3 years</option>
+            <option value="3_to_7_years">3-7 years</option>
+            <option value="more_than_7_years">More than 7 years</option>
+        </select>
+        <br/>
+        <label for="investment_budget">Investment Budget (in dollars):</label>
+        <select id="investment_budget" name="investment_budget">
+            <option value="">-- Select an option (optional) --</option>
+            <option value="one_time">One time</option>
+            <option value="monthly">Monthly</option>
+        </select>
+        <br/>
+        <label for="investment_style">Investment Style:</label>
+        <select id="investment_style" name="investment_style">
+            <option value="">-- Select an option (optional) --</option>
+            <option value="safe">Safe, small returns</option>
+            <option value="moderate">Moderate risk, steady growth</option>
+            <option value="high_risk">High risk, high growth potential</option>
+        </select>
+        <br/>
+        <label for="preferred_symbols">Preferred Symbols (comma separated, optional):</label>
+        <input type="text" id="preferred_symbols" name="preferred_symbols" />
+        <br/>
+        <button type="submit">Register</button>
+    </form>
+<script>
+function validateForm() {
+    const userId = document.getElementById('user_id').value.trim();
+    const userIdPattern = /^[a-zA-Z0-9]+$/;
+    if (!userId) {
+        alert('User ID is required.');
+        return false;
+    }
+    if (!userIdPattern.test(userId)) {
+        alert('User ID must be alphanumeric (letters and numbers only).');
+        return false;
+    }
+    // Additional client-side validation can be added here if needed
+    return true;
+}
+</script>
+    <p>Already have an account? <a href="/">Login here</a></p>
+</body>
+</html>

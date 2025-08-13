@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Stock Advisor Agent</title>
+</head>
+<body>
+    <h1>Welcome, {{ profile.get('name', 'User') }}</h1>
+    <p>Your preferred symbols: {{ profile.get('preferred_symbols', []) }}</p>
+    <h2>Investment Recommendation</h2>
+    <p>{{ recommendation }}</p>
+    <a href="/logout">Logout</a>
+</body>
+</html>
